@@ -61,8 +61,8 @@ public class ArcadeDrive {
         intakeMotor.setPower(0);
     }
 
-    public void feedBall(double power) {
-        intakeServo.setPower(power);
+    public void feedBall(double direction) {
+        intakeServo.setPower(direction);
     }
 
     public void stopFeedBall() {
