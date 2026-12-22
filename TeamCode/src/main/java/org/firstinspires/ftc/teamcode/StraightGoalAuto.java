@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.mechanisms.ArcadeDrive;
 
 @Autonomous
-public class GoalAuto extends OpMode {
+public class StraightGoalAuto extends OpMode {
     ArcadeDrive drive = new ArcadeDrive();
     ElapsedTime time = new ElapsedTime();
     boolean startCounting = true;
@@ -25,16 +25,17 @@ public class GoalAuto extends OpMode {
         }
 
         if (time.seconds() >= 3 && time.seconds() < 5) {
-            drive.drive(.01, 0);
+            drive.drive(-.04, 0);
         } else if (time.seconds() >= 5 && time.seconds() < 7) {
            drive.drive(0, 0);
-           drive.launch(.45);
+           drive.launch(.5);
         } else if (time.seconds() >= 7 && time.seconds() < 15){
-            drive.intake(1);
+            drive.intake(-1);
             drive.feedBall(1);
         } else {
-            drive.stop();
             drive.stopFeedBall();
+            drive.stopIntake();
+            drive.stopLaunch();
         }
     }
 }
